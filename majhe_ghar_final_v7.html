@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="mr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24523d"><title>माझे घर - Final V7.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f1;color:#24352d;font-family:Arial,sans-serif}header{background:#24523d;color:white;padding:20px}header h2{margin:0 0 6px}main{max-width:680px;margin:auto;padding:14px}.card{background:white;padding:16px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px #0001}.hero{background:#24523d;color:white}.big{font-size:30px;font-weight:bold;margin:12px 0}.grid,.stats,.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f0f5f1;color:#24352d;padding:12px;border-radius:9px}.stat small{color:#64756a}.stat b{display:block;margin-top:6px;font-size:18px}label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:8px;background:white;font-size:16px;color:#24352d}button{border:0;border-radius:8px;background:#24523d;color:white;padding:13px;font-size:15px;margin-top:10px;width:100%}.secondary{background:#e4eee7;color:#24523d}.danger{background:#a33b32}.small{width:auto;padding:8px 12px;font-size:13px}.muted{color:#718078;font-size:13px;line-height:1.5}.entry{background:#f6f8f6;padding:13px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}.entry small{display:block;color:#68776e;margin-top:6px}.money{color:#24523d;font-weight:bold;font-size:19px;margin-top:6px}.reportrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e6ebe7;gap:8px}.bar{height:9px;background:#e2e9e3;border-radius:10px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:#39825a}.preview{width:100%;max-height:220px;object-fit:contain;border-radius:9px;margin-top:10px}.hidden{display:none}.notice{background:#fff6df;padding:11px;border-radius:9px;font-size:13px;line-height:1.5}.restore-area{width:100%;min-height:230px;font-family:monospace;font-size:13px}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.entry-actions{display:flex;gap:8px}.entry-actions button{flex:1}.tag{display:inline-block;background:#e5efe8;color:#24523d;border-radius:20px;padding:4px 8px;font-size:12px}@media print{body>*:not(#monthlyPrint){display:none!important}#monthlyPrint{display:block!important;padding:18px;color:#000} .no-print,form,.actions{display:none!important}header{background:white;color:black}.card{box-shadow:none;border:1px solid #ddd}}
+</style></head><body>
+<header><h2>🏠 माझे घर</h2><div>बांधकाम व नूतनीकरण खर्च व्यवस्थापन | Final Version 7.0</div></header>
+<main>
+<section class="card hero"><div>एकूण बांधकाम खर्च</div><div class="big" id="total">₹ 0</div><div class="stats"><div class="stat"><small>दिलेली रक्कम</small><b id="paid">₹ 0</b></div><div class="stat"><small>एकूण बाकी</small><b id="due">₹ 0</b></div></div></section>
+<section class="card"><h3>🎯 बांधकाम बजेट</h3><label>एकूण बजेट (₹)</label><input id="budget" type="number" min="0"><button id="saveBudget">बजेट सेव्ह करा</button><div class="reportrow"><span>एकूण बजेट</span><b id="budgetText">₹ 0</b></div><div class="reportrow"><span>शिल्लक बजेट</span><b id="remaining">₹ 0</b></div><div class="bar"><span id="budgetBar"></span></div></section>
+<section class="card"><h3>➕ नवीन खर्च नोंदवा</h3><form id="form">
+<label>तारीख</label><input type="date" id="date" required>
+<label>कामाचा प्रकार</label><select id="work"><option>नवीन बांधकाम</option><option>नूतनीकरण</option></select>
+<label>मजला</label><select id="floor"><option>ग्राउंड फ्लोअर</option><option>पहिला मजला</option><option>दुसरा मजला</option><option>संपूर्ण घर / सामायिक</option></select>
+<label>खर्चाचा विभाग</label><select id="category"><option>सिमेंट</option><option>वाळू / रेती</option><option>खडी</option><option>विटा</option><option>लोखंड</option><option>इतर साहित्य</option><option>मजुरी</option><option>वाहतूक</option><option>इलेक्ट्रिक काम</option><option>प्लंबिंग</option><option>पेंटिंग</option><option>सुतारकाम</option><option>फरशी / टाइल्स</option><option>दरवाजे / खिडक्या</option><option>परवानगी / इतर खर्च</option></select>
+<label>तपशील / साहित्याचे नाव</label><input id="details" required placeholder="उदा. सिमेंटच्या 20 गोण्या">
+<div class="grid"><div><label>प्रमाण</label><input id="qty" type="number" min="0" step="any"></div><div><label>प्रति युनिट दर (₹)</label><input id="rate" type="number" min="0" step="any"></div></div>
+<label>एकूण खर्च (₹)</label><input id="amount" type="number" min="0.01" step="0.01" required><p class="muted">प्रमाण आणि दर भरल्यावर रक्कम आपोआप मोजली जाईल. आवश्यक असल्यास रक्कम स्वतःही भरू शकता.</p>
+<label>पेमेंट पद्धत</label><select id="payment"><option>रोख</option><option>UPI</option><option>बँक</option><option>उधारी</option><option>अंशतः पेमेंट</option></select>
+<label>आतापर्यंत दिलेले पैसे (₹)</label><input id="paidAmount" type="number" min="0" step="0.01" value="0">
+<label>दुकानदार / ठेकेदार / मजूर</label><input id="person" placeholder="नाव (ऐच्छिक)">
+<label>अधिक माहिती</label><textarea id="note" rows="2"></textarea>
+<label>📸 कॅमेऱ्याने बिलाचा फोटो काढा</label><input type="file" id="cameraPhoto" accept="image/*" capture="environment">
+<label>🖼️ गॅलरीमधून फोटो निवडा</label><input type="file" id="galleryPhoto" accept="image/*">
+<div id="photoPreview"></div><button type="button" class="secondary hidden" id="removePhoto">फोटो काढून टाका</button>
+<button type="submit">खर्च सेव्ह करा</button><button type="button" class="secondary hidden" id="cancelEditBtn">संपादन रद्द करा</button></form></section>
+<section class="card"><h3>📊 मजल्यानुसार खर्च</h3><div id="floorReport"></div></section>
+<section class="card"><h3>🧱 विभागानुसार खर्च</h3><div id="categoryReport"></div></section>
+<section class="card"><h3>📈 प्रगत अहवाल</h3>
+<div class="summary-grid">
+<div class="stat"><small>एकूण नोंदी</small><b id="entryCount">0</b></div>
+<div class="stat"><small>या महिन्याचा खर्च</small><b id="monthTotal">₹ 0</b></div>
+</div>
+<h4>दुकानदार / ठेकेदारनुसार बाकी</h4><div id="personReport"></div>
+<h4>महिन्यानुसार खर्च</h4><div id="monthReport"></div>
+</section>
+<section class="card"><h3>🗓️ वर्षानुसार खर्च</h3><div id="yearReport"></div></section>
+<section class="card"><h3>🏪 दुकानदारनिहाय संपूर्ण हिशोब</h3><div id="vendorReport"></div></section>
+<section class="card"><h3>👷 मजुरीचा स्वतंत्र हिशोब</h3><div class="summary-grid"><div class="stat"><small>एकूण मजुरी</small><b id="laborTotal">₹ 0</b></div><div class="stat"><small>मजुरीची बाकी</small><b id="laborDue">₹ 0</b></div></div><div id="laborReport"></div></section>
+<section class="card"><h3>🧱 साहित्य खरेदीचा हिशोब</h3><div class="summary-grid"><div class="stat"><small>साहित्य खरेदी खर्च</small><b id="materialTotal">₹ 0</b></div><div class="stat"><small>नोंदवलेले एकूण प्रमाण</small><b id="materialQty">0</b></div></div><div id="materialReport"></div><p class="muted">प्रमाण हे नोंदींमध्ये भरलेल्या प्रमाणांची बेरीज आहे. वेगवेगळ्या मोजमापांची एकत्र बेरीज असल्याने स्वतंत्र साहित्यनिहाय तपशीलही पहा.</p></section>
+<section class="card no-print"><h3>🖨️ महिन्याचा स्वतंत्र PDF अहवाल</h3><label>महिना निवडा</label><select id="printMonth"></select><button id="printMonthBtn">निवडलेल्या महिन्याचा अहवाल प्रिंट / PDF</button></section>
+<section class="card"><h3>📋 खर्चाच्या नोंदी</h3><label>नोंदी शोधा (तपशील / दुकानदार / विभाग)</label><input id="searchRecords" placeholder="उदा. सिमेंट, ठेकेदाराचे नाव"><label>मजला निवडा</label><select id="filter"><option value="सर्व">सर्व मजले</option><option>ग्राउंड फ्लोअर</option><option>पहिला मजला</option><option>दुसरा मजला</option><option>संपूर्ण घर / सामायिक</option></select><div id="records"></div></section>
+<section class="card no-print"><h3>📤 रिपोर्ट आणि बॅकअप</h3><div class="actions"><button id="csvBtn">Excel / CSV रिपोर्ट</button><button id="printBtn">PDF / प्रिंट</button><button id="backupBtn" class="secondary">डेटा बॅकअप</button><button id="restoreBtn" class="secondary">बॅकअप परत आणा</button></div><p class="muted">CSV रिपोर्ट आणि JSON बॅकअप फाईल थेट डाउनलोड होईल. PDF साठी Print आणि Save as PDF निवडा.</p><button id="clearBtn" class="danger">सर्व खर्च नोंदी हटवा</button></section>
+<div class="notice">Final Version 7.0: शोध, संपादन, मजल्यानुसार व विभागनिहाय अहवाल, दुकानदारनिहाय बाकी, मासिक व वार्षिक खर्च आणि फोटोविरहित JSON बॅकअप उपलब्ध. अंशतः पेमेंटची रक्कम स्वतंत्रपणे भरता येते. डेटा Acode Preview च्या ब्राउझर स्टोरेजमध्ये सेव्ह होतो. Restore करण्यापूर्वी सध्याच्या डेटाचा सुरक्षित Backup आपोआप तयार होतो. Acode चा डेटा Clear किंवा अ‍ॅप Uninstall करू नका. नियमित बॅकअप घ्या.</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),KEY="gharHishob",BKEY="gharBudget";
+let entries=[],budget=0,selectedPhoto="",editingId=null;
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function money(n){return "₹ "+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||"[]");entries=Array.isArray(x)?x:[];entries=entries.map((e,i)=>({...e,id:e.id||Date.now()+i,amount:Number(e.amount)||0,paidAmount:e.paidAmount===undefined?(e.payment==="उधारी"?0:Number(e.amount)||0):Number(e.paidAmount)||0,floor:e.floor||"ग्राउंड फ्लोअर",category:e.category||"इतर खर्च",photo:e.photo||""}));budget=Number(localStorage.getItem(BKEY)||0)}catch(e){alert("जुना डेटा वाचता आला नाही. कृपया डेटा Clear करू नका.")}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(BKEY,String(budget));return true}catch(e){alert("मोबाईल स्टोरेज पूर्ण झाले असावे. फोटो कमी आकाराचा वापरा किंवा बॅकअप घ्या. नोंद सेव्ह झाली नाही.");return false}}
+function report(key,id){let sums={};entries.forEach(e=>sums[e[key]]=(sums[e[key]]||0)+e.amount);let host=$(id);host.replaceChildren();let pairs=Object.entries(sums).sort((a,b)=>b[1]-a[1]);if(!pairs.length){host.textContent="अजून नोंदी नाहीत.";return}pairs.forEach(([k,v])=>{let r=document.createElement("div");r.className="reportrow";let a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=money(v);r.append(a,b);host.append(r)})}
+function fillRows(id,pairs){let host=$(id);host.replaceChildren();if(!pairs.length){host.textContent="अजून नोंदी नाहीत.";return}pairs.forEach(([k,v])=>{let r=document.createElement("div");r.className="reportrow";let a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=money(v);r.append(a,b);host.append(r)})}
+function buildMonthPicker(){let sel=$("printMonth");if(!sel)return;let vals=[...new Set(entries.map(e=>(e.date||"").slice(0,7)).filter(Boolean))].sort().reverse();let old=sel.value;sel.replaceChildren();if(!vals.length)vals=[today().slice(0,7)];vals.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;sel.append(o)});if(vals.includes(old))sel.value=old}
+function render(){
+ let total=entries.reduce((s,e)=>s+Number(e.amount||0),0),paid=entries.reduce((s,e)=>s+Number(e.paidAmount||0),0);
+ $("total").textContent=money(total);$("paid").textContent=money(paid);$("due").textContent=money(total-paid);
+ $("budgetText").textContent=money(budget);$("remaining").textContent=money(budget-total);
+ $("budget").value=budget||"";$("budgetBar").style.width=(budget?Math.min(100,total/budget*100):0)+"%";
+ report("floor","floorReport");report("category","categoryReport");
+ let now=today(),month=now.slice(0,7),monthEntries=entries.filter(e=>(e.date||"").slice(0,7)===month);
+ $("entryCount").textContent=entries.length;$("monthTotal").textContent=money(monthEntries.reduce((s,e)=>s+Number(e.amount||0),0));
+ let people={};entries.forEach(e=>{let n=(e.person||"नाव नोंदवलेले नाही").trim();people[n]=(people[n]||0)+(Number(e.amount)||0)-(Number(e.paidAmount)||0)});
+ let ph=$("personReport");ph.replaceChildren();Object.entries(people).sort((a,b)=>b[1]-a[1]).forEach(([n,v])=>{let r=document.createElement("div");r.className="reportrow";let a=document.createElement("span"),b=document.createElement("b");a.textContent=n;b.textContent=money(v);r.append(a,b);ph.append(r)});
+ let months={};entries.forEach(e=>{let m=(e.date||"तारीख नाही").slice(0,7);months[m]=(months[m]||0)+(Number(e.amount)||0)});
+ let mh=$("monthReport");mh.replaceChildren();Object.entries(months).sort((a,b)=>b[0].localeCompare(a[0])).forEach(([m,v])=>{let r=document.createElement("div");r.className="reportrow";let a=document.createElement("span"),b=document.createElement("b");a.textContent=m;b.textContent=money(v);r.append(a,b);mh.append(r)});
+
+ // वर्षनिहाय एकूण खर्च
+ let years={};entries.forEach(e=>{let y=(e.date||"").slice(0,4)||"तारीख नाही";years[y]=(years[y]||0)+Number(e.amount||0)});
+ fillRows("yearReport",Object.entries(years).sort((a,b)=>b[0].localeCompare(a[0])));
+ // दुकानदार/ठेकेदार: एकूण, दिलेले, बाकी
+ let vendors={};entries.forEach(e=>{let n=(e.person||"नाव नोंदवलेले नाही").trim();if(!vendors[n])vendors[n]={total:0,paid:0,due:0};vendors[n].total+=Number(e.amount||0);vendors[n].paid+=Number(e.paidAmount||0);vendors[n].due+=Number(e.amount||0)-Number(e.paidAmount||0)});
+ let vh=$("vendorReport");vh.replaceChildren();Object.entries(vendors).sort((a,b)=>b[1].due-a[1].due).forEach(([n,v])=>{let d=document.createElement("div");d.className="entry";let b=document.createElement("b");b.textContent=n;let sm=document.createElement("small");sm.textContent="एकूण: "+money(v.total)+" | दिलेले: "+money(v.paid)+" | बाकी: "+money(v.due);d.append(b,sm);vh.append(d)});if(!Object.keys(vendors).length)vh.textContent="अजून नोंदी नाहीत.";
+ // मजुरी स्वतंत्र
+ let labor=entries.filter(e=>e.category==="मजुरी"),lt=labor.reduce((a,e)=>a+Number(e.amount||0),0),ld=labor.reduce((a,e)=>a+Number(e.amount||0)-Number(e.paidAmount||0),0);
+ $("laborTotal").textContent=money(lt);$("laborDue").textContent=money(ld);let lh=$("laborReport");lh.replaceChildren();let lpeople={};labor.forEach(e=>{let n=(e.person||"नाव नोंदवलेले नाही").trim();lpeople[n]=(lpeople[n]||0)+Number(e.amount||0)-Number(e.paidAmount||0)});fillRows("laborReport",Object.entries(lpeople).sort((a,b)=>b[1]-a[1]));
+ // साहित्य: मजुरी व सेवास्वरूप खर्च वगळून
+ let nonMaterial=["मजुरी","वाहतूक","इलेक्ट्रिक काम","प्लंबिंग","पेंटिंग","सुतारकाम","परवानगी / इतर खर्च"];
+ let mats=entries.filter(e=>!nonMaterial.includes(e.category)),mt=mats.reduce((a,e)=>a+Number(e.amount||0),0),mq=mats.reduce((a,e)=>a+Number(e.qty||0),0);
+ $("materialTotal").textContent=money(mt);$("materialQty").textContent=mq.toLocaleString("en-IN");let mc={};mats.forEach(e=>mc[e.category]=(mc[e.category]||0)+Number(e.amount||0));fillRows("materialReport",Object.entries(mc).sort((a,b)=>b[1]-a[1]));
+ buildMonthPicker();
+ let f=$("filter").value,q=($("searchRecords")?.value||"").trim().toLowerCase();
+ let list=entries.filter(e=>(f==="सर्व"||e.floor===f)&&(!q||[e.details,e.person,e.category,e.floor,e.note].join(" ").toLowerCase().includes(q)));
+ let host=$("records");host.replaceChildren();if(!list.length){host.textContent="नोंदी उपलब्ध नाहीत.";return}
+ list.slice().reverse().forEach(e=>{
+  let d=document.createElement("div");d.className="entry";let t=document.createElement("b");t.textContent=e.details||"(तपशील नाही)";
+  let a=document.createElement("div");a.className="money";a.textContent=money(e.amount);
+  let i=document.createElement("small");i.textContent=[e.date,e.floor,e.category,e.work].join(" | ");
+  let p=document.createElement("small");p.textContent="दिलेली रक्कम: "+money(e.paidAmount)+" | बाकी: "+money(e.amount-e.paidAmount);
+  d.append(t,a,i,p);if(e.person){let n=document.createElement("small");n.textContent="नाव: "+e.person;d.append(n)}
+  if(e.note){let n=document.createElement("small");n.textContent="माहिती: "+e.note;d.append(n)}
+  if(e.photo){let im=document.createElement("img");im.className="preview";im.src=e.photo;im.alt="बिलाचा फोटो";im.onclick=()=>showBox(e.photo,"बिलाचा फोटो",true);d.append(im)}
+  let actions=document.createElement("div");actions.className="entry-actions";
+  let edit=document.createElement("button");edit.className="secondary";edit.textContent="नोंद संपादित करा";edit.onclick=()=>editEntry(e.id);
+  let del=document.createElement("button");del.className="danger";del.textContent="नोंद हटवा";del.onclick=()=>{if(confirm("ही नोंद हटवायची?")){let old=entries;entries=entries.filter(x=>x.id!==e.id);if(persist())render();else entries=old}};
+  actions.append(edit,del);d.append(actions);host.append(d)
+ });
+}
+function showBox(content,title,isImage=false){let old=$("overlay");if(old)old.remove();let o=document.createElement("div");o.id="overlay";o.style.cssText="position:fixed;inset:0;background:#0009;z-index:9999;padding:15px;display:flex;align-items:center;justify-content:center";let p=document.createElement("div");p.style.cssText="background:white;padding:15px;border-radius:12px;width:100%;max-width:520px;max-height:85vh;overflow:auto";let h=document.createElement("h3");h.textContent=title;p.append(h);if(isImage){let im=document.createElement("img");im.src=content;im.style.width="100%";p.append(im)}else{let ta=document.createElement("textarea");ta.readOnly=true;ta.value=content;ta.style.cssText="width:100%;height:300px;font-size:12px";p.append(ta);let c=document.createElement("button");c.textContent="मजकूर Copy करा";c.onclick=async()=>{try{await navigator.clipboard.writeText(content);alert("Copy झाले")}catch(e){ta.select();document.execCommand("copy");alert("मजकूर निवडून Copy करा")}};p.append(c)}let b=document.createElement("button");b.className="secondary";b.textContent="बंद करा";b.onclick=()=>o.remove();p.append(b);o.append(p);document.body.append(o)}
+function compress(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith("image/"))return reject(Error("योग्य फोटो निवडा"));let r=new FileReader();r.onerror=()=>reject(Error("फोटो वाचता आला नाही"));r.onload=()=>{let im=new Image();im.onerror=()=>reject(Error("फोटो उघडता आला नाही"));im.onload=()=>{let s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.58))};im.src=r.result};r.readAsDataURL(file)})}
+async function photoChange(ev){let file=ev.target.files&&ev.target.files[0];if(!file)return;try{selectedPhoto=await compress(file);let host=$("photoPreview");host.replaceChildren();let im=document.createElement("img");im.className="preview";im.src=selectedPhoto;host.append(im);$("removePhoto").classList.remove("hidden")}catch(e){alert(e.message)}}
+$("cameraPhoto").addEventListener("change",photoChange);$("galleryPhoto").addEventListener("change",photoChange);
+function clearPhoto(){selectedPhoto="";$("photoPreview").replaceChildren();$("cameraPhoto").value="";$("galleryPhoto").value="";$("removePhoto").classList.add("hidden")}
+$("removePhoto").onclick=clearPhoto;
+function syncPaidForPayment(){
+ let method=$("payment").value,amount=Number($("amount").value)||0;
+ if(method==="उधारी")$("paidAmount").value="0";
+ else if(method==="अंशतः पेमेंट")$("paidAmount").value="0";
+ else $("paidAmount").value=amount;
+}
+function calc(){if($("qty").value!==""&&$("rate").value!==""){let q=Number($("qty").value),r=Number($("rate").value);if(Number.isFinite(q)&&Number.isFinite(r)){$("amount").value=(q*r).toFixed(2);if($("payment").value!=="उधारी"&&$("payment").value!=="अंशतः पेमेंट")$("paidAmount").value=$("amount").value}}}
+$("qty").addEventListener("input",calc);$("rate").addEventListener("input",calc);
+$("amount").addEventListener("input",()=>{if($("payment").value!=="उधारी"&&$("payment").value!=="अंशतः पेमेंट")$("paidAmount").value=$("amount").value});
+$("payment").addEventListener("change",syncPaidForPayment);
+function editEntry(id){
+ let e=entries.find(x=>x.id===id);if(!e)return;editingId=id;
+ ["date","work","floor","category","details","qty","rate","amount","payment","paidAmount","person","note"].forEach(k=>{if($(k))$(k).value=e[k]??""});
+ selectedPhoto=e.photo||"";$("photoPreview").replaceChildren();if(selectedPhoto){let im=document.createElement("img");im.className="preview";im.src=selectedPhoto;$("photoPreview").append(im);$("removePhoto").classList.remove("hidden")}
+ $("form").scrollIntoView({behavior:"smooth"});$("form").querySelector('button[type="submit"]').textContent="बदल जतन करा";$("cancelEditBtn").classList.remove("hidden");
+}
+$("form").addEventListener("submit",ev=>{
+ ev.preventDefault();let details=$("details").value.trim(),amount=Number($("amount").value),paid=Number($("paidAmount").value);
+ if(!details){alert("तपशील भरा");$("details").focus();return}if(!Number.isFinite(amount)||amount<=0){alert("योग्य एकूण रक्कम भरा");return}
+ if(!Number.isFinite(paid)||paid<0||paid>amount){alert("दिलेली रक्कम एकूण खर्चापेक्षा जास्त असू शकत नाही");return}
+ let item={id:editingId||Date.now(),date:$("date").value||today(),work:$("work").value,floor:$("floor").value,category:$("category").value,details,qty:$("qty").value,rate:$("rate").value,amount,paidAmount:paid,payment:$("payment").value,person:$("person").value.trim(),note:$("note").value.trim(),photo:selectedPhoto};
+ let old=entries.map(x=>({...x}));if(editingId){let ix=entries.findIndex(x=>x.id===editingId);if(ix>=0)entries[ix]=item}else entries.push(item);
+ let wasEditing=!!editingId;if(persist()){ev.target.reset();editingId=null;clearPhoto();$("date").value=today();$("paidAmount").value="0";$("form").querySelector('button[type="submit"]').textContent="खर्च सेव्ह करा";$("cancelEditBtn").classList.add("hidden");render();alert(wasEditing?"बदल जतन झाले":"खर्च सेव्ह झाला")}else entries=old;
+});
+$("cancelEditBtn").onclick=()=>{editingId=null;$("form").reset();clearPhoto();$("date").value=today();$("paidAmount").value="0";$("form").querySelector('button[type="submit"]').textContent="खर्च सेव्ह करा";$("cancelEditBtn").classList.add("hidden");};
+$("saveBudget").onclick=()=>{let old=budget;budget=Number($("budget").value)||0;if(budget<0){budget=old;alert("योग्य बजेट भरा");return}if(persist()){render();alert("बजेट सेव्ह झाले")}else budget=old};
+$("filter").onchange=render;$("searchRecords").oninput=render;
+$("printMonthBtn").onclick=()=>{let m=$("printMonth").value,items=entries.filter(e=>(e.date||"").slice(0,7)===m);let old=$("monthlyPrint");if(old)old.remove();let box=document.createElement("section");box.id="monthlyPrint";box.style.display="none";let h=document.createElement("h2");h.textContent="माझे घर – महिन्याचा खर्च अहवाल: "+m;box.append(h);let sum=items.reduce((a,e)=>a+Number(e.amount||0),0),paid=items.reduce((a,e)=>a+Number(e.paidAmount||0),0);let info=document.createElement("p");info.textContent="एकूण खर्च: "+money(sum)+" | दिलेले: "+money(paid)+" | बाकी: "+money(sum-paid)+" | नोंदी: "+items.length;box.append(info);items.forEach(e=>{let d=document.createElement("p");d.textContent=[e.date,e.details,e.category,e.floor,e.person||"",money(e.amount),"दिलेली "+money(e.paidAmount),"बाकी "+money(e.amount-e.paidAmount)].join(" | ");box.append(d)});document.body.append(box);window.print();setTimeout(()=>box.remove(),1000)};
+$("printBtn").onclick=()=>{
+  let old=$("monthlyPrint");if(old)old.remove();
+  let box=document.createElement("section");box.id="monthlyPrint";
+  let h=document.createElement("h2");h.textContent="माझे घर – संपूर्ण खर्च अहवाल";box.append(h);
+  let total=entries.reduce((s,e)=>s+Number(e.amount||0),0);
+  let paid=entries.reduce((s,e)=>s+Number(e.paidAmount||0),0);
+  let info=document.createElement("p");
+  info.textContent="एकूण खर्च: "+money(total)+" | दिलेले: "+money(paid)+" | बाकी: "+money(total-paid)+" | नोंदी: "+entries.length+" | बजेट: "+money(budget);
+  box.append(info);
+  entries.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).forEach(e=>{
+    let d=document.createElement("p");
+    d.textContent=[e.date,e.details,e.category,e.floor,e.person||"",money(e.amount),"दिलेली "+money(e.paidAmount),"बाकी "+money(e.amount-e.paidAmount)].join(" | ");
+    box.append(d);
+  });
+  document.body.append(box);window.print();setTimeout(()=>box.remove(),1000);
+};
+function downloadFile(content,filename,type){
+  let blob=new Blob([content],{type}),url=URL.createObjectURL(blob);
+  let a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$("csvBtn").onclick=()=>{
+  let rows=[["तारीख","काम","मजला","विभाग","तपशील","प्रमाण","दर","एकूण खर्च","दिलेली रक्कम","बाकी","पेमेंट","नाव","अधिक माहिती"]];
+  entries.forEach(e=>rows.push([e.date,e.work,e.floor,e.category,e.details,e.qty,e.rate,e.amount,e.paidAmount,e.amount-e.paidAmount,e.payment,e.person,e.note]));
+  let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  downloadFile(csv,"majhe-ghar-hishob.csv","text/csv;charset=utf-8");
+};
+$("backupBtn").onclick=()=>{
+  let safeEntries=entries.map(({photo,...e})=>({...e,photo:""}));
+  let data=JSON.stringify({version:"7.0",entries:safeEntries,budget,photosExcluded:true,createdAt:new Date().toISOString()},null,2);
+  downloadFile(data,"majhe-ghar-backup.json","application/json");
+};
+
+function openRestoreBox(){
+  let old=$("restoreOverlay");if(old)old.remove();
+  let o=document.createElement("div");o.id="restoreOverlay";
+  o.style.cssText="position:fixed;inset:0;background:#0009;z-index:10000;padding:15px;display:flex;align-items:center;justify-content:center";
+  let p=document.createElement("div");p.style.cssText="background:white;padding:16px;border-radius:12px;width:100%;max-width:540px;max-height:88vh;overflow:auto;color:#24352d";
+  let h=document.createElement("h3");h.textContent="बॅकअपमधून डेटा परत आणा";p.append(h);
+  let info=document.createElement("p");info.className="muted";info.textContent="Google Keep / Notes मधील पूर्ण JSON बॅकअप कॉपी करून खाली पेस्ट करा. Restore करण्यापूर्वी सध्याच्या नोंदींची सुरक्षित प्रत आपोआप तयार होईल.";p.append(info);
+  let ta=document.createElement("textarea");ta.id="restorePaste";ta.className="restore-area";ta.placeholder='येथे {"version":"3.1","entries":[...],"budget":...} पेस्ट करा';p.append(ta);
+  let restore=document.createElement("button");restore.textContent="डेटा Restore करा";
+  restore.onclick=()=>{
+    try{
+      let d=JSON.parse(ta.value.trim());
+      if(!d||!Array.isArray(d.entries))throw Error("JSON मध्ये entries यादी सापडली नाही.");
+      let clean=d.entries.map((e,i)=>{
+        if(!e||typeof e!=="object"||!Number.isFinite(Number(e.amount))||Number(e.amount)<0)throw Error("नोंद क्रमांक "+(i+1)+" मधील रक्कम योग्य नाही.");
+        let amount=Number(e.amount),paid=e.paidAmount===undefined?(e.paid===undefined?amount:Number(e.paid)):Number(e.paidAmount);
+        if(!Number.isFinite(paid)||paid<0||paid>amount)throw Error("नोंद क्रमांक "+(i+1)+" मधील दिलेली रक्कम तपासा.");
+        return {...e,id:e.id||Date.now()+i,amount,paidAmount:paid,floor:e.floor||"ग्राउंड फ्लोअर",category:e.category||"इतर खर्च",photo:e.photo||""};
+      });
+      let newBudget=Number(d.budget)||0;
+      if(newBudget<0)throw Error("बजेट योग्य नाही.");
+      if(!confirm("बॅकअपमधील "+clean.length+" नोंदी सध्याच्या नोंदींच्या जागी आणायच्या?"))return;
+      let stamp=Date.now();
+      let current={version:"7.0-pre-restore",entries,budget,savedAt:new Date().toISOString()};
+      try{
+        localStorage.setItem("gharHishob_preRestore_"+stamp,JSON.stringify(current));
+        localStorage.setItem("gharBudget_preRestore_"+stamp,String(budget));
+      }catch(storageError){alert("सध्याच्या डेटाचा सुरक्षित Backup तयार झाला नाही. Restore रद्द केला आहे. स्टोरेज जागा तपासा.");return;}
+      let oldEntries=entries,oldBudget=budget;
+      entries=clean;budget=newBudget;
+      if(persist()){
+        render();o.remove();
+        alert("बॅकअप यशस्वीपणे Restore झाला. Restore आधीचा डेटा ब्राउझरमध्ये सुरक्षित ठेवला आहे.");
+      }else{
+        entries=oldEntries;budget=oldBudget;persist();
+      }
+    }catch(err){alert("बॅकअप योग्य नाही: "+(err.message||"JSON तपासा"));}
+  };
+  p.append(restore);
+  let cancel=document.createElement("button");cancel.className="secondary";cancel.textContent="रद्द करा";cancel.onclick=()=>o.remove();p.append(cancel);
+  o.append(p);document.body.append(o);
+}
+$("restoreBtn").onclick=openRestoreBox;
+$("clearBtn").onclick=()=>{if(confirm("सर्व खर्च नोंदी हटवायच्या?")&&confirm("ही कृती पूर्ववत करता येणार नाही. बॅकअप घेतला आहे का?")){let old=entries;entries=[];if(persist())render();else entries=old}};
+load();$("date").value=today();render();
+</script></body></html>
