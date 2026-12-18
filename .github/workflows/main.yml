@@ -1,0 +1,55 @@
+
+name: Build Vastu Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'majhe_ghar_final_v7.html'
+      - '.github/workflows/main.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Prepare Vastu app
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          mkdir -p www
+          cp majhe_ghar_final_v7.html www/index.html
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.dusane.vastu",
+            "appName": "Vastu",
+            "webDir": "www"
+          }
+          EOF
+          npx cap add android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vastu-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
